@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# 🚀 Sistema de Pedidos Satélite (ViaPro ERP) - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-18+-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue.svg)
+![Vite](https://img.shields.io/badge/Vite-6+-purple.svg)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4+-06B6D4.svg)
 
-Currently, two official plugins are available:
+Interface de usuário desenvolvida pela **Bonfirecode** para o sistema satélite de captação de pedidos. O frontend foi desenhado para oferecer uma experiência fluida, rápida e responsiva para representantes de vendas externos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎯 Arquitetura Visual e UX
 
-## React Compiler
+A interface não é apenas um "CRUD", ela é uma representação visual das regras de negócio do nosso backend:
+* **UI Reativa à Máquina de Estados:** Componentes como o formulário de adicionar itens e os botões de envio só são renderizados se o pedido estiver com o status `RASCUNHO`. Qualquer status de bloqueio transforma a tela em "somente leitura" (Read-Only) automaticamente.
+* **Componentização com Tailwind:** O design system foi construído utilizando as classes utilitárias do Tailwind CSS v4 (Zero-Config), permitindo estilização rápida e padronizada (badges dinâmicos por status, grids responsivos).
+* **Navegação SPA:** Uso do `react-router-dom` para transições instantâneas entre o Dashboard de Pedidos e a Tela de Detalhes, sem recarregar a página.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologias Utilizadas
 
-## Expanding the ESLint configuration
+* **Framework Base:** React + Vite (para build ultrarrápido)
+* **Linguagem:** TypeScript (garantindo a mesma tipagem de DTOs do Spring Boot)
+* **Estilização:** Tailwind CSS (via plugin `@tailwindcss/vite`)
+* **Requisições HTTP:** Axios
+* **Roteamento:** React Router DOM
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📁 Estrutura de Pastas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+O projeto segue uma arquitetura limpa e escalável:
+* `/src/pages`: Contém as telas principais (`PedidosDashboard`, `PedidoDetalhes`).
+* `/src/services`: Camada de comunicação com a API (`api.ts`, `pedidoService.ts`).
+* `/src/types`: Interfaces TypeScript espelhando os Models/DTOs do Java (`pedido.ts`).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Como executar o projeto localmente
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Pré-requisito:** Certifique-se de que a API do Backend (Spring Boot) está rodando na porta `8081`.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Clone o repositório:**
+   ```bash
+   git clone [https://github.com/rodrigoarcanjo23/frontend-pedidos-satelite.git](https://github.com/rodrigoarcanjo23/frontend-pedidos-satelite.git)
